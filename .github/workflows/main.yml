@@ -1,36 +1,18 @@
 name: Compilar APKs Android
 
 on:
-  push:
-    branches: [ "main" ]
-    paths:
-      - "apps/**"
-      - ".github/workflows/android.yml"
   workflow_dispatch:
     inputs:
       target_app:
-        description: "Selecciona qué app compilar"
+        description: "App a compilar (auramusic, novaoffice, remotetv o all)"
         required: true
-        default: "all"
-        type: choice
-        options:
-          - all
-          - auramusic
-          - novaoffice
-          - remotetv
+        default: "auramusic"
+        type: string
       create_release:
-        description: "¿Publicar APK también en GitHub Releases?"
-        required: false
+        description: "Publicar en GitHub Releases"
+        required: true
         default: false
         type: boolean
-      release_tag:
-        description: "Etiqueta del Release (ej: v1.0.0)"
-        required: false
-        default: "latest-apks"
-        type: string
-
-permissions:
-  contents: write
 
 jobs:
   detect:
@@ -41,43 +23,16 @@ jobs:
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 2
 
       - name: Calcular matriz de apps
         id: set-matrix
         shell: bash
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            TARGET="${{ github.event.inputs.target_app }}"
-            if [ "$TARGET" = "all" ]; then
-              APPS='["auramusic","novaoffice","remotetv"]'
-            else
-              APPS="[\"$TARGET\"]"
-            fi
+          if [ "${{ inputs.target_app }}" = "all" ]; then
+            echo 'matrix={"app":["auramusic","novaoffice","remotetv"]}' >> "$GITHUB_OUTPUT"
           else
-            if git rev-parse HEAD~1 >/dev/null 2>&1; then
-              CHANGED=$(git diff --name-only HEAD~1 HEAD | awk -F/ '/^apps\// {print $2}' | sort -u)
-            else
-              CHANGED="auramusic novaoffice remotetv"
-            fi
-
-            VALID=""
-            for dir in $CHANGED; do
-              if [ -d "apps/$dir" ] && [ -f "apps/$dir/settings.gradle.kts" ]; then
-                VALID="$VALID $dir"
-              fi
-            done
-
-            if [ -z "$(echo "$VALID" | xargs)" ]; then
-              APPS='["auramusic","novaoffice","remotetv"]'
-            else
-              APPS=$(printf '%s\n' $VALID | jq -R . | jq -s 'map(select(length > 0))')
-            fi
+            echo "matrix={\"app\":[\"${{ inputs.target_app }}\"]}" >> "$GITHUB_OUTPUT"
           fi
-
-          echo "Apps seleccionadas: $APPS"
-          echo "matrix=$APPS" >> "$GITHUB_OUTPUT"
 
   build-apk:
     name: Compilar ${{ matrix.app }}
@@ -85,8 +40,8 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      matrix:
-        app: ${{ fromJson(needs.detect.outputs.matrix) }}
+      matrix: ${{ fromJson(needs.detect.outputs.matrix) }}
+
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
@@ -99,6 +54,13 @@ jobs:
 
       - name: Configurar Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: true
+
+      - name: Aceptar licencias Android SDK (respaldo)
+        shell: bash
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
 
       - name: Configurar Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -117,27 +79,17 @@ jobs:
           APK_SRC="apps/${{ matrix.app }}/app/build/outputs/apk/debug/app-debug.apk"
           APK_DST="dist/${{ matrix.app }}.apk"
           cp "$APK_SRC" "$APK_DST"
-          SIZE=$(du -h "$APK_DST" | cut -f1)
-          HASH=$(sha256sum "$APK_DST" | awk '{print $1}')
-          echo "APK generado: $APK_DST ($SIZE)"
-          echo "SHA-256: $HASH"
-          echo "sha256=$HASH" >> "$GITHUB_OUTPUT"
+          sha256sum "$APK_DST" > "${APK_DST}.sha256"
 
       - name: Subir APK como Artifact
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.app }}-apk
-          path: dist/${{ matrix.app }}.apk
-          if-no-files-found: error
-          retention-days: 30
+          path: dist/*
 
-      - name: Publicar en GitHub Releases (opcional)
-        if: github.event_name == 'workflow_dispatch' && inputs.create_release == true
+      - name: Publicar en GitHub Releases
+        if: ${{ inputs.create_release == true }}
         uses: softprops/action-gh-release@v2
-        env:
-          RELEASE_TAG: ${{ inputs.release_tag }}
         with:
-          tag_name: ${{ env.RELEASE_TAG || 'latest-apks' }}
-          name: "NovaStore APKs (${{ env.RELEASE_TAG || 'latest-apks' }})"
-          files: dist/${{ matrix.app }}.apk
-          generate_release_notes: true
+          tag_name: "${{ matrix.app }}-v${{ github.run_number }}"
+          files: dist/*

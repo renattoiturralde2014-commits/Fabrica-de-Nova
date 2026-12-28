@@ -1,0 +1,6 @@
+{
+  "name": "ControleTV",
+  "description": "Control remoto Wi-Fi multiprotocolo real para Smart TVs (Samsung, Roku, LG webOS y Android TV) con emparejamiento nativo, descubrimiento local SSDP y baja latencia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

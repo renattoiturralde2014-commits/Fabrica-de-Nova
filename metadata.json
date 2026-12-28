@@ -1,0 +1,6 @@
+{
+  "name": "NovaStore",
+  "description": "Tu App Store personal con tema oscuro para apps Android (.apk) y Windows (.exe) cargadas desde apps.json y GitHub Releases.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

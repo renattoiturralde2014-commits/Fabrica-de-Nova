@@ -54,13 +54,16 @@ jobs:
 
       - name: Configurar Android SDK
         uses: android-actions/setup-android@v3
-        with:
-          accept-android-sdk-licenses: true
 
-      - name: Aceptar licencias Android SDK (respaldo)
+      - name: Aceptar licencias Android SDK
         shell: bash
         run: |
-          yes | sdkmanager --licenses >/dev/null || true
+          mkdir -p "$ANDROID_HOME/licenses"
+          echo "24333f8a63b6825ea9c5514f83c2829b004d1fee" > "$ANDROID_HOME/licenses/android-sdk-license"
+          echo "84831b9409646a918e30573bab4c9c91346d8abd" > "$ANDROID_HOME/licenses/android-sdk-preview-license"
+          if command -v sdkmanager >/dev/null 2>&1; then
+            yes | sdkmanager --sdk_root="$ANDROID_HOME" --licenses >/dev/null || true
+          fi
 
       - name: Configurar Gradle
         uses: gradle/actions/setup-gradle@v4

@@ -1,0 +1,79 @@
+{
+  "storeName": "NovaStore",
+  "storeVersion": "1.0.0",
+  "updatedAt": "2026-12-27",
+  "githubRepoUrl": "https://github.com/renattoiturralde2014-commits/Fabrica-de-Nova",
+  "apps": [
+    {
+      "id": "auramusic-android",
+      "name": "AuraMusic",
+      "version": "2.4.1",
+      "size": "18.4 MB",
+      "platform": "android",
+      "category": "Música",
+      "shortDescription": "Reproductor Hi-Fi ligero con ecualizador de 10 bandas y letras en vivo.",
+      "description": "Diseñado para escuchar tu colección FLAC y MP3 sin distracciones, sin anuncios y con bajo consumo de batería.",
+      "packageName": "com.novastore.auramusic",
+      "icon": "auramusic",
+      "downloadUrl": "https://github.com/renattoiturralde2014-commits/Fabrica-de-Nova/releases/download/auramusic-v2.4.1/auramusic-v2.4.1.apk",
+      "changelog": [
+        "Motor de audio más rápido con reproducción gapless",
+        "Tema AMOLED oscuro refinado con controles gestuales",
+        "Menor uso de memoria en listas de más de 5,000 pistas"
+      ],
+      "releaseDate": "2026-12-22",
+      "sha256": "",
+      "featured": true,
+      "minOs": "Android 8.0+",
+      "developer": "NovaLabs"
+    },
+    {
+      "id": "novaoffice-android",
+      "name": "NovaOffice",
+      "version": "1.8.0",
+      "size": "32.1 MB",
+      "platform": "android",
+      "category": "Productividad",
+      "shortDescription": "Suite de documentos, hojas y PDF ultrarrápida 100% offline.",
+      "description": "Edita notas Markdown, archivos DOCX, tablas CSV y firma documentos PDF sin subir nada a la nube.",
+      "packageName": "com.novastore.novaoffice",
+      "icon": "novaoffice",
+      "downloadUrl": "https://github.com/renattoiturralde2014-commits/Fabrica-de-Nova/releases/download/novaoffice-v1.8.0/novaoffice-v1.8.0.apk",
+      "changelog": [
+        "Apertura instantánea de PDFs pesados",
+        "Exportación directa a HTML y PDF limpio",
+        "Atajos de teclado para tablets y modo escritorio"
+      ],
+      "releaseDate": "2026-12-18",
+      "sha256": "",
+      "featured": false,
+      "minOs": "Android 8.0+",
+      "developer": "NovaLabs"
+    },
+    {
+      "id": "remotetv-android",
+      "name": "Control Remoto Wi-Fi",
+      "version": "1.3.5",
+      "size": "9.8 MB",
+      "platform": "android",
+      "category": "Utilidades",
+      "shortDescription": "Controla tu Smart TV, TV Box o PC por red local con latencia mínima.",
+      "description": "Trackpad fluido, teclado remoto, control de volumen, accesos rápidos y descubrimiento automático por Wi-Fi sin cuentas.",
+      "packageName": "com.novastore.remotetv",
+      "icon": "remotetv",
+      "downloadUrl": "https://github.com/renattoiturralde2014-commits/Fabrica-de-Nova/releases/download/remotetv-v1.3.5/remote-tv-v1.3.5.apk",
+      "changelog": [
+        "Detección automática mDNS en menos de 1 segundo",
+        "Modo trackpad con gestos de dos dedos",
+        "Botones personalizables para apps de streaming"
+      ],
+      "releaseDate": "2026-12-15",
+      "sha256": "",
+      "featured": false,
+      "minOs": "Android 7.0+",
+      "developer": "NovaLabs"
+    }
+  ]
+}
+    
+    
